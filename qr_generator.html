@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>下関観光AI「シモッピー」公式QRコード</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f0f9ff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 36px 32px;
+      border-radius: 28px;
+      box-shadow: 0 20px 40px -10px rgba(2, 132, 199, 0.15);
+      border: 2px solid #bae6fd;
+      text-align: center;
+      max-width: 420px;
+      width: 100%;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0284c7;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #034f75;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    p.subtitle {
+      font-size: 0.88rem;
+      color: #64748b;
+      margin-bottom: 22px;
+    }
+
+    .qr-frame {
+      background: #ffffff;
+      padding: 16px;
+      border-radius: 20px;
+      border: 3px solid #e0f2fe;
+      display: inline-block;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 16px rgba(2, 132, 199, 0.08);
+    }
+
+    #qrcode {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 250px;
+      height: 250px;
+    }
+
+    #qrcode img,
+    #qrcode canvas {
+      border-radius: 10px;
+    }
+
+    .guide {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0284c7;
+      margin-bottom: 18px;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: none;
+    }
+
+    .btn-primary {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #0369a1;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #f8fafc;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-secondary:hover {
+      background: #e2e8f0;
+    }
+
+    .url-display {
+      margin-top: 16px;
+      font-size: 0.78rem;
+      color: #64748b;
+      word-break: break-all;
+      background: #f8fafc;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px dashed #cbd5e1;
+    }
+  </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body>
+
+  <div class="card">
+    <div class="badge">下関観光DX / アプリ不要・ログイン不要</div>
+    <h1><span>🐡</span> 下関観光AI「シモッピー」</h1>
+    <p class="subtitle">QRコードをスマホでかざすだけで即起動！</p>
+
+    <div class="qr-frame">
+      <div id="qrcode"></div>
+    </div>
+
+    <div class="guide">
+      📷 スマホのカメラをかざしてください
+    </div>
+
+    <div class="actions">
+      <a href="https://udify.app/chat/5zoi1EGiiuwsA9DX" target="_blank" class="btn btn-primary">
+        💻 ブラウザでシモッピーを開く
+      </a>
+      <button onclick="downloadQR()" class="btn btn-secondary">
+        📥 ポスター・チラシ用QR画像を保存 (PNG)
+      </button>
+    </div>
+
+    <div class="url-display">
+      🔗 接続先: <strong>https://udify.app/chat/5zoi1EGiiuwsA9DX</strong>
+    </div>
+  </div>
+
+  <script>
+    // Difyで発行されたシモッピー公式URL
+    const DIFY_URL = "https://udify.app/chat/5zoi1EGiiuwsA9DX";
+
+    function renderQR() {
+      const container = document.getElementById('qrcode');
+      container.innerHTML = '';
+
+      // URLが38文字と非常に短いため、ドットが超粗目・最大サイズで描画される！
+      new QRCode(container, {
+        text: DIFY_URL,
+        width: 250,
+        height: 250,
+        colorDark: "#034f75",
+        colorLight: "#ffffff",
+        correctLevel: QRCode.CorrectLevel.M
+      });
+    }
+
+    function downloadQR() {
+      const container = document.getElementById('qrcode');
+      const img = container.querySelector('img');
+      const canvas = container.querySelector('canvas');
+
+      let dataURL = '';
+      if (canvas) {
+        dataURL = canvas.toDataURL("image/png");
+      } else if (img) {
+        dataURL = img.src;
+      }
+
+      if (dataURL) {
+        const a = document.createElement('a');
+        a.href = dataURL;
+        a.download = `shimoppy_official_qr.png`;
+        a.click();
+      }
+    }
+
+    window.onload = function () {
+      renderQR();
+    };
+  </script>
+</body>
+
+</html>
